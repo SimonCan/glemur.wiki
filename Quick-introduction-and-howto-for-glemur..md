@@ -13,7 +13,7 @@ GLEMuR is not a general purpose equation solver, neither are the full magnetohyd
 * Make
 
 optional, but strongly recommended:
-* Python
+* IPython
 * Paraview
 * Bash
 
@@ -26,12 +26,26 @@ This creates the directory `glemur` with its source files.
 `export PATH=$PATH:glemur/bin`,
 `export PATH=$PYTHONPATH:glemur/python`
 If you are using anything else then bash add the paths accordingly.
+For convenience, copy those lines into your `~/.bashrc`.
 
 3. Compile the GLEMuR within the `glemur/src` directory by simply typing `make`.
 
 4. Create the directory `data`.
 
 5. Run the code with `./glemur`
+
+
+### Visualize the data
+Before we can plot we need to make sure that IPython knows about GLEMuR by changing a few configuration files. These can reside in different directories, depending on which operating system or distribution you have. The following will work with Ubutnu 14.04:
+
+1. Add to your `~/.ipython/ipythonrc`: `import_all glemur`.
+
+2. Add to your `~/.ipython/profile_default/startup/init.py`:
+`import glemur as gm` and `import pylab as plt`.
+
+3. Go back to your simulation directory `glemur/src` and start `ipython`.
+
+4. Load and plot the data: `ts = gm.readTs()`, `plt.plot(ts.t, ts.B2)`.
 
 
 # Advanced setup and visualization
@@ -44,4 +58,3 @@ If you are using anything else then bash add the paths accordingly.
 * Time stepping.
 * Boundary conditions.
 * Mimetic operators.
-
